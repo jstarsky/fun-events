@@ -8,7 +8,9 @@ events, and sells tickets online, in its offices around the world and through pa
 
 ## Run it
 
-You need the **.NET 10 SDK** and **Docker** (Docker Desktop, Rancher Desktop or Podman).
+You need the **.NET 10 SDK** and **Docker** (Docker Desktop, Rancher Desktop, Podman, or Docker
+inside WSL – then run these commands inside WSL too). The first run downloads the Postgres image,
+which can take a few minutes.
 
 ```bash
 # 1. Start Postgres and the API with .NET Aspire (opens the Aspire dashboard link in the console)
