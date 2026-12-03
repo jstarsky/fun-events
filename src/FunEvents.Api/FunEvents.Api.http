@@ -1,0 +1,24 @@
+@api = http://localhost:5080
+
+### All events
+GET {{api}}/api/events
+
+### One event
+GET {{api}}/api/events/JAZZ-2027
+
+### Reserve 2 tickets (send it twice: same key = same reservation)
+# @name reserve
+POST {{api}}/api/events/JAZZ-2027/reservations
+Content-Type: application/json
+Idempotency-Key: demo-key-1
+
+{ "userCode": "U-1001", "quantity": 2, "channel": "Online" }
+
+### See the reservation
+GET {{api}}/api/reservations/{{reserve.response.body.$.id}}
+
+### Pay it
+POST {{api}}/api/reservations/{{reserve.response.body.$.id}}/confirm
+
+### Cancel it (only while Held)
+POST {{api}}/api/reservations/{{reserve.response.body.$.id}}/cancel
