@@ -28,12 +28,12 @@ listens on `http://localhost:5080` (change it with `--api <url>` or `FUNEVENTS_A
 |---|---|
 | `ROCK-2027` | Big concert, 500 seats, 65 EUR |
 | `HAMLET-2027` | Theatre play, 120 seats |
-| `JAZZ-2027` | Small jazz night, only 10 seats: try `--quantity 11` |
+| `JAZZ-2027` | Small jazz night, only 10 seats: reserve 6, keep the hold, then try 6 again ("Only 4 seat(s) left") |
 | `SOLDOUT-2027` | Sold out |
 | `GALA-2026` | Already happened |
 
-Users: `U-1001`, `U-1002`, `U-1003`. The fake payment provider declines payments above 1000 EUR
-(for example `--event ROCK-2027 --quantity 8`, then pay).
+Users: `U-1001`, `U-1002`, `U-1003`. The fake payment provider declines payments above 500 EUR
+(for example `--event ROCK-2027 --quantity 8` = 520 EUR, then pay): the reservation stays held.
 
 ## API
 

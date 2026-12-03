@@ -6,7 +6,7 @@ namespace FunEvents.Api.Payments;
 public sealed class FakePaymentOptions
 {
     /// <summary>Charges above this amount are declined, to try the "payment declined" path.</summary>
-    public decimal DeclineAbove { get; init; } = 1000m;
+    public decimal DeclineAbove { get; init; } = 500m;
 }
 
 /// <summary>
